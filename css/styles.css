@@ -1,0 +1,85 @@
+:root{
+	/* Light theme */
+	--bg: #0f1724; /* subtle dark canvas */
+	--panel: #0b1220;
+	--card: #071026;
+	--muted: #98a0b3;
+	--text: #e6eef8;
+	--accent-1: #7c3aed; /* purple */
+	--accent-2: #06b6d4; /* cyan */
+	--accent-3: #f97316; /* orange */
+	--glass: rgba(255,255,255,0.03);
+	--glass-2: rgba(255,255,255,0.02);
+	--radius: 12px;
+}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+header{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(4px)}
+header h1{margin:0;font-size:18px;font-weight:600}
+nav{display:flex;align-items:center}
+
+/* Modern buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(2,6,23,0.6);transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+.btn-primary{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:white}
+.btn-accent{background:linear-gradient(135deg,var(--accent-3),var(--accent-2));color:white}
+
+main{padding:22px;display:grid;gap:18px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--card));padding:18px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+.hidden{display:none}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:16px}
+.photo-card{background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));border-radius:12px;padding:10px;border:1px solid rgba(255,255,255,0.06);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;cursor:pointer}
+.photo-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 24px 48px rgba(124,58,237,0.2);border-color:rgba(124,58,237,0.4)}
+.photo-card img{width:100%;border-radius:10px;height:140px;object-fit:cover;display:block;transition:brightness .2s ease}
+.photo-card:hover img{brightness:1.1}
+.photo-info{font-size:13px;padding-top:10px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.photo-info strong{color:var(--text);font-size:11px;text-transform:uppercase;letter-spacing:.5px;opacity:.7}
+.photo-info p{margin:0;font-size:12px;line-height:1.4;color:var(--text)}
+.error-message{grid-column:1/-1;padding:20px;text-align:center;color:#ff6b6b;background:rgba(255,107,107,0.1);border-radius:10px;border:1px solid rgba(255,107,107,0.2)}
+
+/* Image Modal */
+.image-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.85);backdrop-filter:blur(8px);z-index:1300;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.image-modal.show{opacity:1;pointer-events:auto}
+.modal-img-content{position:relative;max-width:min(90vw,800px);max-height:85vh;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(124,58,237,0.3);border:1px solid rgba(124,58,237,0.2)}
+.modal-img-content img{width:100%;height:auto;display:block;border-radius:16px}
+.btn-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:none;background:rgba(0,0,0,0.6);color:white;border-radius:50%;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;transition:background .2s ease;z-index:10;padding:0}
+.btn-close:hover{background:rgba(0,0,0,0.9)}
+.image-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.8));color:var(--text);padding:24px 16px 16px;font-size:14px;line-height:1.5}
+
+/* Search rows */
+.search-row{display:flex;gap:10px}
+.search-row input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+.search-row input::placeholder{color:var(--muted)}
+.search-row button{padding:10px 14px;border-radius:10px}
+.weather-card{margin-top:12px;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+
+/* Pokedex */
+.pokedex-row{display:flex;gap:12px;align-items:center}
+.poke-card{display:flex;gap:18px;align-items:center}
+.poke-card img{width:140px;height:140px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--text);font-weight:600}
+
+footer{padding:18px;text-align:center;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.signature{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:var(--muted)}
+.signature strong{color:var(--text);font-size:13px}
+
+.brand img.logo{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent)}
+.signature img{filter:drop-shadow(0 10px 20px rgba(2,6,23,0.6));}
+
+/* Code modal (dark) */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:1200;opacity:0;pointer-events:none;transition:opacity .12s ease}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-panel{width:min(1000px,94%);max-height:80vh;overflow:auto;border-radius:12px;padding:16px;background:#061021;border:1px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(2,6,23,0.7)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.code-block{background:#04101a;color:#dbeafe;padding:12px;border-radius:8px;font-family:Consolas,monospace,monospace;font-size:13px;white-space:pre;overflow:auto}
+
+/* Small responsive tweaks */
+@media (max-width:720px){
+	.photo-card img{height:100px}
+	.poke-card img{width:100px;height:100px}
+	header{flex-direction:column;align-items:flex-start}
+	footer{flex-direction:column;align-items:flex-start}
+}

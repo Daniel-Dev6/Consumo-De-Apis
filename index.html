@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taller - Consumo de APIs JS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta name="description" content="Taller: promesas, async/await y fetch" />
+  </head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:12px">
+      <h1>Taller: Consumo de APIs (JS)</h1>
+      <button id="openCode" class="btn btn-ghost">Ver código ejemplo</button>
+    </div>
+    <nav>
+      <button class="btn btn-ghost" data-target="gallery">Galería</button>
+      <button class="btn btn-ghost" data-target="weather">Clima</button>
+      <button class="btn btn-ghost" data-target="pokedex">Pokédex</button>
+      <button id="themeToggle" class="btn btn-primary">Modo oscuro</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="gallery" class="panel"></section>
+    <section id="weather" class="panel hidden"></section>
+    <section id="pokedex" class="panel hidden"></section>
+  </main>
+
+  <footer>
+    <div class="brand" style="display:flex;align-items:center;gap:12px">
+      <img src="assets/logo.svg" alt="Logo" class="logo" width="44" height="44">
+      <div>Programación Web 2 — Profe. Jossy Tello</div>
+    </div>
+    <div class="signature">
+      <span>Desarrollado por</span>
+      <strong id="devName">Daniel Avendaño</strong>
+      <img src="assets/signature.svg" alt="Firma Daniel Avendaño" style="height:56px;margin-left:10px;display:inline-block;vertical-align:middle">
+    </div>
+  </footer>
+
+  <!-- Modal para visor de código -->
+  <div id="codeModal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div><strong>Ejemplo: archivo Python (modo oscuro)</strong></div>
+        <div>
+          <button id="closeCode" class="btn btn-ghost">Cerrar</button>
+        </div>
+      </div>
+      <pre class="code-block" id="codeContent"># ejemplo.py\n# Archivo de ejemplo en modo oscuro\n\ndef saludos(nombre):\n    """Imprime saludo"""\n    print(f"Hola, {nombre}!")\n\nif __name__ == '__main__':\n    saludos('Estudiante')\n</pre>
+    </div>
+  </div>
+
+  <script src="js/gallery.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/pokedex.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
